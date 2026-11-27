@@ -1,9 +1,15 @@
 name: finalize macOS notarization
 
 on:
+  # The scheduled poll is off until this repo can actually notarize. No APPLE_*
+  # secrets are configured, so every run died in "Validate release credentials"
+  # and mailed a failure — twice an hour intended, every few hours after
+  # GitHub throttled it — while no build ever published a `.submitted.*` asset.
+  # To re-enable automatic finalization: add the six APPLE_* secrets, then
+  # restore the schedule block below.
+  # schedule:
+  #   - cron: "17,47 * * * *"
   workflow_dispatch:
-  schedule:
-    - cron: "17,47 * * * *"
 
 permissions:
   contents: write
